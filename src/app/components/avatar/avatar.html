@@ -1,27 +1,51 @@
 <div class="container">
   <h2>Avatar</h2>
+  
   <div class="canvas-avatar">
-    <div class="cuerpo"
-      [style.background.color]="colorFondo()"
-      [style.height.px]="tamano()"
-      [style.width.px]="tamano()"
-    >
-      <div class="ojos">
-        <div class="ojo"></div>
-        <div class="ojo"></div>
-        @if(tieneLentes()){
-          <div class="lentes"></div>
-        }
-        <div class="boca">
-          @switch(tipoExpresion()){
-            @case (1) {<div class="feliz"></div>}
-            @case (2) {<div class="sorprendido"></div>}
-            @case (3) {<div class="triste"></div>}
+
+    <div class="cuerpo-container">
+      <div 
+        [class.girar]="estaGirando()"
+        class="cuerpo"
+        [style.backgroundColor]="colorFondo()"
+        [style.height.px]="tamano()"
+        [style.width.px]="tamano()"
+      >
+        <div class="ojos">
+          <div class="ojo"></div>
+          <div class="ojo"></div>
+          @if(tieneLentes()){
+            <div class="lentes"></div>
           }
+          <div class="boca">
+            @switch(tipoExpresion()){
+              @case (1) {<div class="feliz"></div>}
+              @case (2) {<div class="sorprendido"></div>}
+              @case (3) {<div class="serio"></div>}
+            }
+          </div>
         </div>
+        
       </div>
+      @if(nombre !== ""){
+        <label
+          class="name"
+          [style.color]="colorFondo()"
+        >{{ nombre }}</label>
+      }
     </div>
     <div class="controles">
+      <label> Nombre (String)
+        <input type="text" [(ngModel)]="newNombre">
+        @if(nombre !== ""){
+          <button (click)="borrarNombre()">Borrar Nombre</button>
+        }@else{
+          <button (click)="cambiarNombre(newNombre)">Cambiar Nombre</button>
+        }
+      </label>
+      <button (click)="toggleGirar()">
+        {{ estaGirando() ? "Parar" : "Girar" }}
+      </button>
       <label> Color (String)
         <input type="color" [value]="colorFondo()" (input)="cambiarColor($event)">
       </label>
@@ -35,7 +59,7 @@
         <p> Espresion (Number)</p>
         <button (click)="setExpresion(1)">Feliz</button>
         <button (click)="setExpresion(2)">Sorprendido</button>
-        <button (click)="setExpresion(3)">Triste</button>
+        <button (click)="setExpresion(3)">Serio</button>
       </div>
     </div>
   </div>
